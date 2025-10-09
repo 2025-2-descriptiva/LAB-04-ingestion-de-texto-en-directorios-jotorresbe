@@ -8,7 +8,7 @@ import zipfile,os, glob
 import pandas as pd 
 
 # Extrayendo los archivos
-with zipfile.ZipFile('files\input.zip', "r") as zip_ref:
+with zipfile.ZipFile('files/input.zip', "r") as zip_ref:
     zip_ref.extractall()
 
 root = 'input'
@@ -22,8 +22,8 @@ for sub in subfolders[1]:
         break
 
 # Creando los path de test y train
-path_test = [list_folders[0][0]+"\\"+"".join(x) for x in list_folders[0][1]]
-path_train = [list_folders[1][0]+"\\"+"".join(x) for x in list_folders[1][1]]
+path_test = [list_folders[0][0]+"/"+"".join(x) for x in list_folders[0][1]]
+path_train = [list_folders[1][0]+"/"+"".join(x) for x in list_folders[1][1]]
 
 with zipfile.ZipFile('files\input.zip', "r") as zip_ref:
     zip_ref.extractall()
@@ -50,7 +50,7 @@ def generator(path_text, text):
 
     df_final = df[['phrase','target']]
 
-    folder_path = 'files\\output'
+    folder_path = 'files/output'
     file_path = os.path.join(folder_path, f'{text}_dataset.csv')
 
     os.makedirs(folder_path, exist_ok=True)

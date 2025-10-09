@@ -17,7 +17,7 @@ list_folders = list()
 
 for sub in subfolders[1]:
     try:
-        list_folders.append(next(os.walk(root+'\\'+sub)))
+        list_folders.append(next(os.walk(root+'/'+sub)))
     except StopIteration:
         break
 

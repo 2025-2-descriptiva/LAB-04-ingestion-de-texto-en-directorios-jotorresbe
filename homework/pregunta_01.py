@@ -4,7 +4,60 @@
 """
 Escriba el codigo que ejecute la accion solicitada en cada pregunta.
 """
+import zipfile,os, glob
+import pandas as pd 
 
+# Extrayendo los archivos
+with zipfile.ZipFile('files\input.zip', "r") as zip_ref:
+    zip_ref.extractall()
+
+root = 'input'
+subfolders = next(os.walk(root))
+list_folders = list()
+
+for sub in subfolders[1]:
+    try:
+        list_folders.append(next(os.walk(root+'\\'+sub)))
+    except StopIteration:
+        break
+
+# Creando los path de test y train
+path_test = [list_folders[0][0]+"\\"+"".join(x) for x in list_folders[0][1]]
+path_train = [list_folders[1][0]+"\\"+"".join(x) for x in list_folders[1][1]]
+
+with zipfile.ZipFile('files\input.zip', "r") as zip_ref:
+    zip_ref.extractall()
+
+# funcion que recibe un path (train o test) y un texto para nombrar el .csv
+# genera un archivo .csv a raiz de un df limpio
+# Lee todos los .txt de un folder determinado y el foldername respectivo
+# lo asigna como valor en la columna target
+def generator(path_text, text):
+
+    pre_df = list()
+    for s in path_text:
+
+        for filename in glob.glob(os.path.join(s, '*.txt')):
+            with open(filename) as f:
+                
+                current_folder = os.path.basename(s)
+                x = ["".join(x)+"|"+current_folder for x in f.read().split("¬")]
+                pre_df.append(x)
+
+    df = pd.DataFrame(pre_df, columns=['base'])
+
+    df[['phrase','target']] = df['base'].str.split("|", expand=True)
+
+    df_final = df[['phrase','target']]
+
+    folder_path = 'files\\output'
+    file_path = os.path.join(folder_path, f'{text}_dataset.csv')
+
+    os.makedirs(folder_path, exist_ok=True)
+
+    df_final.to_csv(file_path,index=False)
+
+    return df_final
 
 def pregunta_01():
     """
@@ -71,3 +124,8 @@ def pregunta_01():
 
 
     """
+    train, test = generator(path_train,'train'), generator(path_test,'test')
+
+
+pregunta_01()
+

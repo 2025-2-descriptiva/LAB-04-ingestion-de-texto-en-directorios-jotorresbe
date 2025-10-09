@@ -121,7 +121,7 @@ def pregunta_01():
 
 
     """
-    train, test = generator(path_train,'train'), generator(path_test,'test')
+    train, test = generator(path_train,'test'), generator(path_test,'train')
     return train,test
 
 

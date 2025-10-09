@@ -24,7 +24,7 @@ for sub in subfolders[1]:
 # Creando los path de test y train
 path_test = [list_folders[0][0]+"/"+"".join(x) for x in list_folders[0][1]]
 path_train = [list_folders[1][0]+"/"+"".join(x) for x in list_folders[1][1]]
-
+print(path_test)
 # funcion que recibe un path (train o test) y un texto para nombrar el .csv
 # genera un archivo .csv a raiz de un df limpio
 # Lee todos los .txt de un folder determinado y el foldername respectivo
@@ -122,7 +122,10 @@ def pregunta_01():
 
     """
     train, test = generator(path_train,'train'), generator(path_test,'test')
+    return train,test
 
 
-pregunta_01()
+a,b = pregunta_01()
+print(a['target'].value_counts())
+print(b['target'].value_counts())
 

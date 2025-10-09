@@ -25,9 +25,6 @@ for sub in subfolders[1]:
 path_test = [list_folders[0][0]+"/"+"".join(x) for x in list_folders[0][1]]
 path_train = [list_folders[1][0]+"/"+"".join(x) for x in list_folders[1][1]]
 
-with zipfile.ZipFile('files\input.zip', "r") as zip_ref:
-    zip_ref.extractall()
-
 # funcion que recibe un path (train o test) y un texto para nombrar el .csv
 # genera un archivo .csv a raiz de un df limpio
 # Lee todos los .txt de un folder determinado y el foldername respectivo
